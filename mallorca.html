@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mallorca Guide – Die besten Spots</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sand: #f5efe6;
+      --terracotta: #c96a3a;
+      --ocean: #1a6b8a;
+      --ocean-light: #e8f4f8;
+      --olive: #6b7c4b;
+      --olive-light: #f0f4e8;
+      --gold: #d4a535;
+      --dark: #1c1c1e;
+      --text: #2d2d2d;
+      --muted: #7a7a7a;
+      --white: #ffffff;
+      --border: #e8e0d5;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--dark); letter-spacing: 2px; text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--terracotta); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem; letter-spacing: 1px;
+      text-transform: uppercase; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 600px;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.5) 100%),
+        url('https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=1800&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 2rem;
+      position: relative;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 400; color: white;
+      letter-spacing: -1px; line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,0.85);
+      max-width: 500px; margin: 0 auto 2.5rem;
+    }
+    .hero-scroll {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.8rem; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.6);
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .scroll-line {
+      width: 40px; height: 1px; background: rgba(255,255,255,0.4);
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      max-width: 680px; margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .intro p {
+      font-size: 1.15rem; color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* ── CITY TABS ── */
+    .city-tabs {
+      position: sticky; top: 60px; z-index: 100;
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .city-tabs-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; gap: 0; padding: 0 2rem;
+    }
+    .city-tab {
+      padding: 1.1rem 2rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem; letter-spacing: 2px;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--muted);
+      cursor: pointer; border: none; background: none;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .city-tab:hover { color: var(--terracotta); }
+    .city-tab.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* ── CITY SECTIONS ── */
+    .city-section { display: none; }
+    .city-section.active { display: block; }
+
+    /* ── CITY HEADER ── */
+    .city-header {
+      padding: 5rem 2rem 3rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .city-tag {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--terracotta); margin-bottom: 0.75rem;
+      display: block;
+    }
+    .city-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400; letter-spacing: -0.5px;
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .city-header p {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 600px; line-height: 1.8;
+    }
+
+    /* ── CATEGORY LABEL ── */
+    .category-label {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 2rem 1rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.7rem; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── SPOTS GRID ── */
+    .spots-grid {
+      max-width: 1100px; margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ── SPOT CARD ── */
+    .spot-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .spot-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+    .spot-card-image {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      display: block;
+      background: var(--sand);
+    }
+    .spot-card-image-placeholder {
+      width: 100%; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .spot-card-body { padding: 1.5rem; }
+    .spot-type {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.68rem; letter-spacing: 2px;
+      text-transform: uppercase; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .type-restaurant { color: var(--terracotta); }
+    .type-cafe { color: var(--olive); }
+    .type-shop { color: var(--ocean); }
+    .type-hotel { color: var(--gold); }
+
+    .spot-card-body h3 {
+      font-size: 1.3rem; font-weight: 400;
+      margin-bottom: 0.25rem; letter-spacing: -0.2px;
+    }
+    .spot-meta {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .rating {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .rating::before { content: '★'; }
+    .price-range {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.82rem; color: var(--muted);
+      font-weight: 500;
+    }
+    .spot-desc {
+      font-size: 0.92rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 1.25rem;
+    }
+    .spot-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .tag {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.5px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: var(--sand);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── FULL-WIDTH CARD (for featured) ── */
+    .spot-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .spot-card.featured .spot-card-image-placeholder {
+      height: 100%; min-height: 260px;
+    }
+    @media (max-width: 700px) {
+      .spot-card.featured { grid-template-columns: 1fr; }
+      .spot-card.featured .spot-card-image-placeholder { height: 220px; }
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      max-width: 1100px; margin: 0 auto;
+      border: none; border-top: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+    footer strong { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .city-tab { padding: 1rem 1.2rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Mallorca <span>Guide</span></div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showCity('palma')">Palma</a></li>
+        <li><a href="#" onclick="showCity('deia')">Deià</a></li>
+        <li><a href="#" onclick="showCity('portocolom')">Portocolom</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Persönliche Empfehlungen · Isla de Mallorca</p>
+      <h1>Die Insel<br />in ihrer schönsten<br />Form.</h1>
+      <p class="hero-sub">Restaurants, Cafés, Shops und Hotels — kuratiert, nicht aggregiert.</p>
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+        Entdecken
+        <span class="scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>Diese Seite ist kein Reiseführer. Es sind persönliche Empfehlungen — Orte, die sich ein bestimmtes Feeling teilen: gutes Essen, guter Geschmack, keine Kompromisse. Aufgeteilt nach den drei Orten, die auf Mallorca wirklich zählen.</p>
+  </div>
+
+  <!-- CITY TABS -->
+  <div class="city-tabs">
+    <div class="city-tabs-inner">
+      <button class="city-tab active" onclick="showCity('palma')">Palma</button>
+      <button class="city-tab" onclick="showCity('deia')">Deià</button>
+      <button class="city-tab" onclick="showCity('portocolom')">Portocolom</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PALMA ═══════════════ -->
+  <section class="city-section active" id="city-palma">
+    <div class="city-header">
+      <span class="city-tag">Palma de Mallorca</span>
+      <h2>Die Hauptstadt.<br />Lebendig, urban, unerschöpflich.</h2>
+      <p>Palma ist mehr als Touristenmagnet — die Stadt hat in den letzten Jahren eine echte Transformation durchgemacht. Santa Catalina, Born, Llotja: jedes Viertel hat seine eigene Energie. Hier sind die Spots, die herausstechen.</p>
+    </div>
+
+    <div class="category-label">Restaurants &amp; Dining</div>
+    <div class="spots-grid">
+
+      <!-- SPOT Restaurant -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #f5e6d3, #e8d5b7);">🍽️</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-restaurant">Restaurant</div>
+          <h3>Spot</h3>
+          <div class="spot-meta">
+            <div class="rating">4.2 / 5</div>
+            <div class="price-range">€€€ · Santa Catalina</div>
+          </div>
+          <p class="spot-desc">
+            Spot hat das Talent, ein Restaurant sein zu lassen, das man auf Pinterest sehen würde — und trotzdem echt zu sein. Warme Erdtöne, Kerzenlicht, Naturholz, geflochtene Details. Das Essen bewegt sich zwischen mediterranen Klassikern und globalem Crossover: japanische Tacos, Trüffelpizza, Lamm-Kefta in Pita. Die Beef Steak mit Knoblauch und rustikaler Süßkartoffel ist ein Highlight — ebenso die Thunfisch-Sashimi-Tortitas als Starter. Reservierung empfehlenswert, gerade im Sommer.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Candlelight</span>
+            <span class="tag">Date Night</span>
+            <span class="tag">Kreative Küche</span>
+            <span class="tag">Reservieren</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OMBU -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #d4e8e0, #b8d4c8);">🌿</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-restaurant">Restaurant &amp; Cocktail Bar</div>
+          <h3>Ombú</h3>
+          <div class="spot-meta">
+            <div class="rating">4.4 / 5</div>
+            <div class="price-range">€€€ · Passeig del Born</div>
+          </div>
+          <p class="spot-desc">
+            Ombú ist der Beweis, dass Tapas kein Kompromiss sein müssen. Das Konzept springt zwischen Mediterranem, Asiatischem und Lateinamerikanischem — und bleibt dabei irgendwie kohärent. Der Standort am eleganten Passeig del Born, direkt neben der Kathedrale, macht ihn zu einem der besten Outdoor-Spots der Stadt. Mit über 8.000 Google-Bewertungen und einer 4.4 keine Überraschung. Wer spontan kommt, wartet. Reservierung ist kein Luxus hier — es ist Pflicht.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Outdoor</span>
+            <span class="tag">Sharing Plates</span>
+            <span class="tag">Cocktails</span>
+            <span class="tag">Born-Lage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider" />
+    <div class="category-label" style="padding-top:2rem;">Cafés &amp; Bakeries</div>
+    <div class="spots-grid">
+
+      <!-- FIKA FARINA -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #f9f0e0, #f0e0c0);">🥐</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-cafe">Scandinavian Bakery</div>
+          <h3>Fika Farina</h3>
+          <div class="spot-meta">
+            <div class="rating">4.8 / 5</div>
+            <div class="price-range">€ · Calle Sindicato</div>
+          </div>
+          <p class="spot-desc">
+            Die erste schwedische Sauerteigbäckerei Palmas, gegründet von Mattias Mårtensson und Jimmy Groth. Rang #147 von 2.645 Restaurants in Palma — aus gutem Grund. Die Croissants sind das Beste, was diese Stadt zu bieten hat: knusprig, buttrig, perfekt geschichtet. Die Kardamom- und Zimtschnecken sind kein Klischee, sondern Handwerk. Es gibt keine Sitzplätze drinnen — dafür gibt es draußen eine Bank und eine Plaza in Gehweite. Früh kommen: die besten Stücke sind mittags weg.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Croissants</span>
+            <span class="tag">Zimtschnecken</span>
+            <span class="tag">To-Go</span>
+            <span class="tag">Frühaufsteher</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULLPROOF BAKERY -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #e8e4d8, #d8d0bc);">🍞</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-cafe">Artisan Bakery</div>
+          <h3>Full Proof Bakery</h3>
+          <div class="spot-meta">
+            <div class="rating">Neu · Geheimtipp</div>
+            <div class="price-range">€ · Palma</div>
+          </div>
+          <p class="spot-desc">
+            Full Proof ist der Newcomer in der Palma-Bakery-Szene — noch kein breites Bewertungsprofil, aber wer dort war, schwärmt. Die Bäckerei setzt auf handwerkliches Brot und Gebäck in echter Qualität. Über Instagram und TikTok zum Geheimtipp geworden, der gerade anfängt, laut zu werden. Ideal für alle, die lieber entdecken als abarbeiten. Hinfahren, probieren, eigenes Urteil bilden.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Geheimtipp</span>
+            <span class="tag">Artisan Bread</span>
+            <span class="tag">Newcomer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider" />
+    <div class="category-label" style="padding-top:2rem;">Shopping &amp; Lifestyle</div>
+    <div class="spots-grid">
+
+      <!-- RIALTO LIVING -->
+      <div class="spot-card featured">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #e8ddd0, #d0c5b5); font-size: 4rem;">🏛️</div>
+        <div class="spot-card-body" style="display:flex; flex-direction:column; justify-content:center;">
+          <div class="spot-type type-shop">Lifestyle Concept Store</div>
+          <h3>Rialto Living</h3>
+          <div class="spot-meta">
+            <div class="rating">Kultadresse · Pflichtbesuch</div>
+            <div class="price-range">€€€€ · Carrer de Sant Feliu 3</div>
+          </div>
+          <p class="spot-desc">
+            Klas Käll, einer der drei Gründer des globalen Gant-Labels, hat hier seinen Palma-Traum gebaut: 1.300 Quadratmeter Interior Design, Fashion, Kunst, Bücher und Accessoires — untergebracht in einem umgebauten Kino aus dem 15. Jahrhundert, wenige Schritte vom Passeig del Born. Das Store-Gefühl ist einzigartig: mehr Galerie als Geschäft. Das integrierte Café macht Rialto Living zum idealen Stopp zwischen Bummeln und Mittagessen. Eines der aufregendsten Lifestyle-Stores Europas — das sagen nicht nur wir.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Interior Design</span>
+            <span class="tag">Fashion</span>
+            <span class="tag">Café</span>
+            <span class="tag">Historisches Gebäude</span>
+            <span class="tag">Kunst</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZARA HOME -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #f0ede8, #e0dbd4);">🏠</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-shop">Home &amp; Living</div>
+          <h3>Zara Home</h3>
+          <div class="spot-meta">
+            <div class="rating">Flagship · Passeig del Born</div>
+            <div class="price-range">€€ · Born</div>
+          </div>
+          <p class="spot-desc">
+            Palmas Zara Home am Passeig del Born ist kein gewöhnlicher Filialbesuch. Die Lage in einem der schönsten Straßenzüge der Stadt, die Architektur des Gebäudes und die mediterrane Atmosphäre machen das Stöbern hier zu einem echten Erlebnis. Leinen, Keramik, Wohnaccessoires mit dem Zara-typischen Blick für Minimalismus und Qualität — für alles, was man auf der Insel nicht im Koffer wegschleppen möchte, aber mental mitnimmt.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Wohnen</span>
+            <span class="tag">Textilien</span>
+            <span class="tag">Born-Lage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ DEIA ═══════════════ -->
+  <section class="city-section" id="city-deia">
+    <div class="city-header">
+      <span class="city-tag">Deià · Tramuntana</span>
+      <h2>Das Dorf, das<br />Mallorca erfunden hat.</h2>
+      <p>Deià ist nicht nur ein Ort — es ist eine Haltung. Die Bergortschaft im UNESCO-Weltnaturerbe Tramuntana zieht seit Jahrzehnten Künstler, Schriftsteller und Genussmenschen an. Hier leben drei der besten gastronomischen Adressen der gesamten Insel.</p>
+    </div>
+
+    <div class="spots-grid">
+
+      <!-- BELMOND -->
+      <div class="spot-card featured">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #c8b89a, #a89070); font-size: 4rem;">🏰</div>
+        <div class="spot-card-body" style="display:flex; flex-direction:column; justify-content:center;">
+          <div class="spot-type type-hotel">Luxury Hotel</div>
+          <h3>Belmond La Residencia</h3>
+          <div class="spot-meta">
+            <div class="rating">5 Sterne · Ikone</div>
+            <div class="price-range">€€€€€ · Deià</div>
+          </div>
+          <p class="spot-desc">
+            Zwei Herrenhaus-Bauten aus dem 17. Jahrhundert, eingebettet in die Tramuntana-Berge mit Blick auf Deià. Das Belmond La Residencia ist eine dieser raren Properties, die jede Erwartung übersteigen. Der Service ist legendär: gekühltes Wasser und Sonnencreme warten am Liegestuhl, bevor man danach fragen kann. Vier Restaurants auf dem Gelände, Yogastunden und Kunstführungen im Preis enthalten. Ein Besuch — auch nur zum Abendessen im El Olivo — ist eines der besten Erlebnisse, die Mallorca zu bieten hat.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">5 Sterne</span>
+            <span class="tag">17. Jhd. Gebäude</span>
+            <span class="tag">Bergblick</span>
+            <span class="tag">Traumuntana</span>
+            <span class="tag">World Class</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EL OLIVO -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #d4c8a0, #c0aa78);">🫒</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-restaurant">Fine Dining · Michelin empfohlen</div>
+          <h3>El Olivo</h3>
+          <div class="spot-meta">
+            <div class="rating">4.3 / 5</div>
+            <div class="price-range">€€€€€ · Belmond La Residencia</div>
+          </div>
+          <p class="spot-desc">
+            Im El Olivo essen bedeutet: in einer restaurierten Olivenpresse aus dem 16. Jahrhundert sitzen, Kerzenlicht, Steingewölbe, und ein Tasting-Menü in sechs oder zehn Gängen von Chef Pablo Aranda. Im Sommer zieht die Küche auf die Terrasse — und dann öffnet sich der Blick auf Deià und die Tramuntana. Das Servicepersonal erklärt jeden Gang mit Hingabe. Die Preise sind nicht für schwache Nerven, aber das Erlebnis rechtfertigt jeden Euro.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Tasting Menü</span>
+            <span class="tag">Olivenpresse 16. Jhd.</span>
+            <span class="tag">Terrasse</span>
+            <span class="tag">Romantisch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ES PI -->
+      <div class="spot-card">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #b8d4a0, #90b870);">🌲</div>
+        <div class="spot-card-body">
+          <div class="spot-type type-restaurant">Restaurant · Hotel Sa Pedrissa</div>
+          <h3>Es Pi</h3>
+          <div class="spot-meta">
+            <div class="rating">4.8 / 5</div>
+            <div class="price-range">€€€€ · Hotel Sa Pedrissa, Deià</div>
+          </div>
+          <p class="spot-desc">
+            Es Pi ist das Restaurant des Erwachsenen-Hotels Sa Pedrissa, einem Herrenhaus aus dem 17. Jahrhundert auf einem Hügel über Deià. Geleitet von Chef Marcel Ress — ehemaliger Küchenchef im Simply Fosh, als dieses seinen Michelin-Stern erhielt. Die Karte wechselt täglich, rein saisonale Mediterran-Küche. Das absolute Highlight: "Es Mirador" — ein privates Dinner an einem einzelnen Tisch mitten im Aussichtspunkt, mit sieben Gängen und eigenem Server. Wenn man Deià verstehen will: hier.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Michelin-Erfahrung</span>
+            <span class="tag">Saisonal</span>
+            <span class="tag">Privat-Dinner</span>
+            <span class="tag">Ausblick</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ PORTOCOLOM ═══════════════ -->
+  <section class="city-section" id="city-portocolom">
+    <div class="city-header">
+      <span class="city-tag">Portocolom · Südost-Mallorca</span>
+      <h2>Das ruhige<br />Ende der Insel.</h2>
+      <p>Portocolom ist das Gegenteil von Palma — ein kleines Fischerdorf an der Südostküste, kaum touristisch, viel Authentizität. Der Hafen, die bunten Boote, die glasklare Bucht. Und mittendrin: Bar Blau.</p>
+    </div>
+
+    <div class="spots-grid">
+
+      <!-- BAR BLAU -->
+      <div class="spot-card featured">
+        <div class="spot-card-image-placeholder" style="background: linear-gradient(135deg, #a0c8e0, #70a8c8); font-size: 4rem;">🌊</div>
+        <div class="spot-card-body" style="display:flex; flex-direction:column; justify-content:center;">
+          <div class="spot-type type-restaurant">Chiringuito &amp; Seafood</div>
+          <h3>Bar Blau</h3>
+          <div class="spot-meta">
+            <div class="rating">4.5 / 5</div>
+            <div class="price-range">€€ · S'Arenal Beach, Portocolom</div>
+          </div>
+          <p class="spot-desc">
+            Bar Blau liegt direkt an der S'Arenal-Bucht von Portocolom — mit dem Meer buchstäblich vor der Tür. Das Konzept ist einfach: frischer Fisch, gute Tapas, Sangria, Wellenrauschen. Die Highlights auf der Karte sind der warme Garnelen-Salat, Dorade vom Grill, und Burrata mit Tomaten — alles in der Qualität, die man erwartet wenn der Fischer nebenan anlegt. Das Personal ist herzlich, erklärt die Tagesempfehlungen. Mittlerweile mit neuem Betreiber, der die Qualität nochmal angehoben hat. Gluten-freie Optionen vorhanden. Der perfekte Lunchtisch nach einem Morgen im Wasser.
+          </p>
+          <div class="spot-tags">
+            <span class="tag">Seafood</span>
+            <span class="tag">Direkt am Meer</span>
+            <span class="tag">Tagesempfehlungen</span>
+            <span class="tag">Gluten-free</span>
+            <span class="tag">Entspannt</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Mallorca Guide</strong> · Persönliche Empfehlungen, keine Werbung</p>
+    <p style="margin-top:0.5rem;">Zuletzt aktualisiert: 2025 · Preisangaben können variieren</p>
+  </footer>
+
+  <script>
+    function showCity(city) {
+      // Hide all sections
+      document.querySelectorAll('.city-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+
+      // Show selected
+      document.getElementById('city-' + city).classList.add('active');
+      document.querySelectorAll('.city-tab').forEach(t => {
+        if (t.textContent.toLowerCase().includes(city === 'deia' ? 'deià' : city)) {
+          t.classList.add('active');
+        }
+      });
+
+      // Scroll to top of content
+      document.querySelector('.city-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>
